@@ -10,11 +10,14 @@ if shared.Hastelepasta then
     return 
 end
 
-getgenv().BHUB_VERSION = "v27"
-local BaseUrl = "https://raw.githubusercontent.com/BALTIKAx13/BHUB-DOORS/main/"
+if getgenv().BHUB_VERSION == nil then
+	getgenv().BHUB_VERSION = "v25"
+end
+local _PrevAbysall = getgenv().Abysall
 getgenv().Abysall = {
-    Environment = loadstring(game:HttpGet(BaseUrl .. "Components/Environment.luau"))(),
-    ESPLibrary = loadstring(game:HttpGet(BaseUrl .. "Components/ESP.luau"))(),
+    Environment = BHUB_ENV or (_PrevAbysall and _PrevAbysall.Environment),
+    ESPLibrary = BHUB_ESP or (_PrevAbysall and _PrevAbysall.ESPLibrary),
+    Interface = BHUB_INTERFACE or (_PrevAbysall and _PrevAbysall.Interface),
     Legit = true
 }
 
@@ -40,7 +43,9 @@ local Services = setmetatable({}, {
 Abysall.TotalExecutions = 0
 Abysall.UILibrary = "BHUB"
 
-Abysall.Interface = loadstring(game:HttpGet(BaseUrl .. "Components/Interface.luau"))()
+if BHUB_INTERFACE then
+Abysall.Interface = BHUB_INTERFACE
+end
 
 Abysall.Analytics = {}
 
@@ -4373,7 +4378,7 @@ Groupboxes.Halloween_Misc = Tabs.Halloween:AddLeftGroupbox("Exploits / Anti")
 --[[
  Groupboxes.Halloween_Misc:AddButton({
 	Text = "Candy Farm",
-	Func = function() loadstring(game:HttpGet("https://raw.githubusercontent.com/BALTIKAx13/BHUB-DOORS/main/VerityFarm.lua"))() end,
+	Func = function() loadstring(BHUB_VERITY_SRC)() end,
 	DoubleClick = false,
 	Tooltip = "By Indexell."
 }) 
@@ -6143,7 +6148,7 @@ Groupboxes.Floors_Farming:AddButton({
 	DoubleClick = true,
 	Tooltip = "Automatically farms deaths, joining new runs.",
 	Func = function()
-		loadstring(game:HttpGet("https://raw.githubusercontent.com/BALTIKAx13/BHUB-DOORS/main/DeathFarm.lua"))()
+		loadstring(BHUB_DEATHFARM_SRC)()
 	end,
 
 	Disabled = not Functions.CheckCompatability({"fireproximityprompt", "firesignal"}),
@@ -8492,6 +8497,443 @@ Library:OnUnload(function()
 end)
 
 
+
+
+
+-- =====================================================
+--  BHUB AUTO KNOB FARM + QUICK CONFIGS (v28)
+-- =====================================================
+
+local BHUB_BEST_CFG_JSON = [==[{"toggles":{"PromptClip":true,"BypassDrones":true,"InstantPrompts":true,"RemoveInteractingSounds":true,"RemoveCameraFog":true,"BypassWater":true,"AutoHotel":false,"RemoveSeekTrigger":false,"TransparentHidingSpotsToggle":false,"NotifyOxygen":true,"DisableAnticheat":true,"MeldRemover":false,"AutoLibraryGuessCode":true,"ShowSeekPathToggle":true,"UI_NoIntro":true,"LadderESPToggle":true,"RemoveA90":true,"CycleAchievements":false,"RoomsAutoWalkShowPathToggle":false,"BypassGloombatEggs":true,"VelocityManipulationToggle":false,"RemoveCutscenes":true,"SkipCutsenesHalloween":true,"AutoSteerMinecart":true,"AntiScribbles":true,"NoHaltDamage":true,"ESPRainbow":false,"SpeedBoostToggle":true,"InfiniteItemsToggle":false,"FlyToggle":false,"HidingSpotESPToggle":true,"DisableGlitchJumpscare":false,"CreakAggressionMeter":false,"Fullbright":true,"AutoHeartbeatMinigame":true,"PlayerESPToggle":true,"RemoveFootstepSounds":true,"AutoInteractToggle":false,"RoomsAutoWalkSpoofFootsteps":false,"BypassSeekObstructions":true,"AutoLibrary":false,"NotifyItemsToggle":true,"DisableEntityJumpscares":false,"NoSurgeDamage":true,"AutoClosetToggle":false,"TimeShower":true,"StairwellLandingSpam":false,"AutoUnlockPadlockToggle":true,"EnableCharacterSlide":false,"PositionSpoof":false,"BypassSeekingWall":true,"DoorESPToggle":true,"BypassJeff":true,"ThirdPersonToggle":false,"RoomsAutoWalkIgnoreA60":false,"NotifyEntities":true,"ChestESPToggle":true,"EntityESPToggle":true,"UI_HideOtherFloors":true,"NotifyHasteTime":true,"KillAllWithCart":false,"AutoDoorsToggle":true,"AutoBreakerRoom":false,"FOVToggle":true,"MiscESPToggle":true,"ForgetMeNotSolver":false,"BypassDronesStampede":true,"DisableFiredampEffect":false,"NotifyItemsShowDistance":true,"UI_HeadTag":true,"AntiClosetTrash":true,"DeleteStairwellCrusherExceptBasicWall":false,"NotifyLibraryCode":true,"RemoveHalt":true,"BypassDupe":true,"RemoveScreech":true,"SpectateEntityToggle":false,"BypassKillbricks":true,"AutoHotelIgnoreEntities":false,"RemoveSkeletonDoor":false,"InfiniteJumps":false,"RemoveDread":true,"ShowEntityPath":false,"DisableIdleKick":true,"RemoveBasementGate":false,"RemoveFogHalloween":true,"AmbientToggle":false,"BypassBanana":true,"AntiNoise":false,"InfCrucifix":false,"FlingCreak":false,"AutoJoinElevator":false,"BypassEyes":true,"ShowEyestalkPathToggle":false,"DroppedItemValue":false,"BypassLookman":true,"HonchoCorrectBoxESP":true,"SkipSeekHotel":false,"BypassGiggle":true,"RemoveFigure":false,"NoA90Damage":true,"CrouchSpoof":true,"EnableCharacterJump":true,"EnableDroppedItemsInterval":false,"BypassNoise":false,"AutoSolveAnchors":true,"RemoveSurge":true,"CurrencyESPToggle":true,"RemovePaintingsDoor":false,"ItemESPToggle":true,"DisableHideVignette":false,"ObjectiveESPToggle":true,"RemoveClosetDelay":false,"NotifyPlaySound":true,"OrbitDroppedItems":false,"DoorReachToggle":true,"AntiRansom":false,"ESPShowDistance":true,"AutoBreakerBox":true,"RemoveAcceleration":false,"EntityChatToggle":false,"DisableTimothyJumpscare":false,"RemoveJamminMusic":true,"ESPArrowsToggle":false,"AutoRevive":false,"NotifyKeepNotifications":false,"SkipSeekMines":false,"UI_LockGUI":true,"EnableDroppedItemsIntervalHalloween":false,"DisableStairwellCrusherCollision":false,"BypassVacuum":true,"FigureGodmode":false,"ThirdPersonWallCheck":false,"NoclipToggle":false,"BypassSnare":true,"NoScreechDamage":true,"RemoveCameraBobbing":true,"ViewmodelOffsetToggle":false,"DisableVoidJumpscare":false,"TpNextDoor":false,"RemoveCameraShake":true,"ESPTracersToggle":true,"RoomsAutoWalk":false,"BypassAlma":true,"KnobFarm":false},"options":{"ChestESPColor":{"b":0,"g":1,"_c":true,"r":1},"AutoSteerMinecartTurnDistance":30,"DroppedItemsIntervalHalloween":1,"EntityChatMessage":"spawned!","ObjectiveESPColor":{"b":0,"g":1,"_c":true,"r":0},"FlySpeed":59,"SpecateEntityMode":"Player to Entity","ThirdPersonOffsetZ":5,"DroppedItemsInterval":1,"ShoppingCartTarget":"JleJluk98","ThirdPersonOffsetX":1.5,"FlyKeybind":{"m":"Toggle","_kp":true,"v":"F"},"ShowEntityPathLineTransparency":0.15,"ESPArrowsRadius":250,"AutoInteractIgnoreList":{"Jeff Items":true,"Glitch Fragments":true,"Dropped Items":true},"ESPTextFont":"Highway","ESPFadeTime":0.25,"ViewmodelOffsetX":0,"NotifySoundVolume":1.5,"CurrencyESPColor":{"b":0,"g":1,"_c":true,"r":1},"AutoDoorsKeybind":{"m":"Toggle","_kp":true,"v":"J"},"FovToggle":{"m":"Toggle","_kp":true,"v":"O"},"ThirdPersonKeybind":{"m":"Toggle","_kp":true,"v":"T"},"ViewmodelOffsetY":0,"VelocityManipulationKeybind":{"m":"Toggle","_kp":true,"v":"V"},"ShowEntityPathNodeTransparency":0,"OrbitDroppedItemsSpeed":2,"AmbientColor":{"b":1,"g":1,"_c":true,"r":1},"EntityESPColor":{"b":0,"g":0,"_c":true,"r":1},"AutoClosetEntityList":[],"MenuKeybind":{"m":"Toggle","_kp":true,"v":"RightShift"},"AutoSteerMinecartDuckDistance":30,"OrbitDroppedItemsHeight":0.9,"ESPRoomRange":3,"AutoInteractKeybind":{"m":"Toggle","_kp":true,"v":"R"},"ESPRenderLimit":240,"ESPFillTransparency":0.75,"RoomsAutoWalkPathfindTimeout":1,"CycleAchievementsDelay":0.1,"SpeedBoostSlider":15,"ThirdPersonOffsetY":1,"ESPTracersOrigin":"Bottom","UI_BgIntensity":58,"FieldOfView":120,"ShowEyestalkPathColor":{"b":0,"g":1,"_c":true,"r":0},"EntityList":[],"EntityESPOptions":[],"RoomsAutoWalkShowPathColor":{"b":0,"g":1,"_c":true,"r":0},"ViewmodelOffsetZ":0,"ESPTracerThickness":0.75,"ESPTextSize":20,"UI_GuiScale":100,"HidingSpotESPColor":{"b":0,"g":0.6666666865348816,"_c":true,"r":1},"TransparentHidingSpotsSlider":0.5,"ShowSeekPathColor":{"b":0,"g":1,"_c":true,"r":0},"ESPOutlineTransparency":0,"NoclipKeybind":{"m":"Toggle","_kp":true,"v":"N"},"ESPTextTransparency":0,"MiscESPColor":{"b":1,"g":1,"_c":true,"r":1},"PlayerESPColor":{"b":1,"g":1,"_c":true,"r":1},"PromptReachSlider":1,"ShowEntityPathLineThickness":0.29,"AutoUnlockPadlockSlider":10,"UI_Language":"English","DoorESPColor":{"b":1,"g":0.7843137383460999,"_c":true,"r":0},"PositionSpoof":{"m":"Toggle","_kp":true,"v":"B"},"VelocityManipulationMode":"Velocity","AutoClosetKeybind":{"m":"Toggle","_kp":true,"v":"Q"},"ItemESPColor":{"b":1,"g":0,"_c":true,"r":0.6666666865348816},"InfiniteItemsList":[],"OrbitDroppedItemsDistance":5,"NotifyItemList":[],"LadderESPColor":{"b":0.27843138575553896,"g":0.26274511218070986,"_c":true,"r":0.0117647061124444},"ESPTextOutlineTransparency":0},"ui":{"my":-292,"mx":-676,"mys":1,"themeName":"WHITE","mxs":1,"hys":0.5,"hxs":1,"noIntro":true,"bgName":"new_yearPng3.jpg","hx":-178,"guiScale":1,"bgI":0.58,"locked":true,"hy":7,"lang":"EN","headTag":true}}]==]
+
+local BHUB_IsLobby = (GameData == nil)
+
+-- ключи модификаторов вытащены из дампа лобби (CreateElevator.Modifiers)
+local FARM_MODS = {
+	Hotel = {
+		{ "Lights Out", "LightsOut" }, { "Gone Fishing", "NoGuidingLight" }, { "Soundproofing", "NoKeySound" },
+		{ "Dealt It", "FiredampMost" }, { "Jammin'", "Jammin" }, { "Injuries", "PlayerSlowHealth" },
+		{ "Rush Hour", "RushMore" }, { "Battle Of Wits", "DupeMost" }, { "Think Faster", "ScreechFaster" },
+		{ "Itchy", "TimothyMore" }, { "Seeing Double", "EyesTwice" }, { "Come Back Here", "FigureFaster" },
+		{ "Destiny Still Arrives", "DreadMost" }, { "Bug Problem", "GloombatMore" },
+	},
+	Mines = {
+		{ "Lights Out", "LightsOut" }, { "Gone Fishing", "NoGuidingLight" }, { "Soundproofing", "NoKeySound" },
+		{ "Dealt It", "FiredampMost" }, { "Jammin'", "Jammin" }, { "Injuries", "PlayerSlowHealth" },
+		{ "Rush Hour", "RushMore" }, { "Battle Of Wits", "DupeMost" }, { "Think Faster", "ScreechFaster" },
+		{ "Four Eyes", "EyesFour" }, { "Come Back Here", "FigureFaster" },
+		{ "Destiny Still Arrives", "DreadMost" }, { "Bug Problem", "GloombatMore" },
+	},
+}
+
+local FARM_FLOORS = { "Hotel", "Mines" }
+
+-- ---------- быстрые конфиги ----------
+
+local function BHUB_ApplyConfigTable(cfg)
+	if type(cfg) ~= "table" then return false end
+	for k, v in pairs(cfg.toggles or {}) do
+		pcall(function()
+			local t = Toggles[k]
+			if t and t.SetValue then t:SetValue(v == true) end
+		end)
+	end
+	for k, v in pairs(cfg.options or {}) do
+		pcall(function()
+			local o = Options[k]
+			if not o or not o.SetValue then return end
+			if type(v) == "table" and v._c then
+				o:SetValue(Color3.new(v.r or 1, v.g or 1, v.b or 1))
+			elseif type(v) == "table" and v._kp then
+				pcall(function() o:SetValue({ v.v, v.m }) end)
+			else
+				o:SetValue(v)
+			end
+		end)
+	end
+	return true
+end
+
+local function BHUB_ParseBestConfig()
+	local ok, cfg = pcall(function() return Services.HttpService:JSONDecode(BHUB_BEST_CFG_JSON) end)
+	if ok and type(cfg) == "table" then return cfg end
+	return nil
+end
+
+Abysall.Interface.ApplyQuickConfig = function(name)
+	local cfg = BHUB_ParseBestConfig()
+	if not cfg then
+		Functions.Notify({ Title = "BHUB CONFIG", Body = "Config parse error" })
+		return false
+	end
+	BHUB_ApplyConfigTable(cfg)
+	Functions.Notify({ Title = "BHUB CONFIG", Body = "Best Mobile & PC config applied!" })
+	return true
+end
+
+-- ---------- фарм ----------
+
+local FarmSel = { Hotel = {}, Mines = {} }
+for floor, list in pairs(FARM_MODS) do
+	for _, m in ipairs(list) do
+		FarmSel[floor][m[2]] = true
+	end
+end
+
+local function BHUB_CreateElevatorWithMods(floor, mods)
+	if not RemotesFolder then return false, "no remotes" end
+	local remote = RemotesFolder:FindFirstChild("CreateElevator")
+	if not remote then return false, "no CreateElevator" end
+	local ok, err = pcall(function()
+		remote:FireServer({
+			FriendsOnly = true,
+			Destination = floor,
+			Mods = mods,
+			MaxPlayers = "1",
+		})
+	end)
+	return ok, err
+end
+
+local function BHUB_ApplyFarmConfig()
+	local cfg = BHUB_ParseBestConfig()
+	if cfg then BHUB_ApplyConfigTable(cfg) end
+	-- обязательные перекрытия для авто-прохождения
+	for _, name in ipairs({ "AutoHotel", "AutoInteractToggle", "AutoClosetToggle", "AutoLibrary", "Fullbright", "InstantPrompts", "NotifyEntities" }) do
+		pcall(function()
+			local t = Toggles[name]
+			if t and t.SetValue then t:SetValue(true) end
+		end)
+	end
+	pcall(function()
+		local t = Toggles.KnobFarm
+		if t and t.SetValue then t:SetValue(false) end
+	end)
+end
+
+local function BHUB_ArmFarm(floor, mods)
+	getgenv().BHUB_FARM = { active = true, floor = floor, mods = mods }
+	pcall(function()
+		local q = (type(queue_on_teleport) == "function" and queue_on_teleport)
+			or (type(queueonteleport) == "function" and queueonteleport)
+		if q then
+			local modsJson = Services.HttpService:JSONEncode(mods)
+			q(string.format(
+				'getgenv().BHUB_FARM = { active = true, floor = %q, mods = game:GetService("HttpService"):JSONDecode(%q) }; loadstring(game:HttpGet("https://raw.githubusercontent.com/BALTIKAx13/BHUB-DOORS/main/main.lua"))()',
+				floor, modsJson
+			))
+		end
+	end)
+end
+
+function BHUB_StopFarm()
+	getgenv().BHUB_FARM = nil
+	pcall(function()
+		if type(writefile) == "function" then
+			pcall(function()
+				if type(makefolder) == "function" and type(isfolder) == "function" and not isfolder("BHUB rework") then makefolder("BHUB rework") end
+			end)
+			writefile("BHUB rework/farm_stop.txt", "1")
+		end
+	end)
+	Functions.Notify({ Title = "BHUB FARM", Body = "Auto farm stopped" })
+end
+
+-- ---------- фарм-мозг: запускается на КАЖДОЙ загрузке ----------
+
+task.spawn(function()
+	local F = getgenv().BHUB_FARM
+	if not (F and F.active) then return end
+
+	-- отмена между телепортами
+	local stopped = false
+	pcall(function()
+		if type(isfile) == "function" and isfile("BHUB rework/farm_stop.txt") then
+			stopped = true
+			pcall(function() if type(delfile) == "function" then delfile("BHUB rework/farm_stop.txt") end end)
+		end
+	end)
+	if stopped then
+		getgenv().BHUB_FARM = nil
+		return
+	end
+
+	if BHUB_IsLobby then
+		task.wait(3)
+		if not (getgenv().BHUB_FARM and getgenv().BHUB_FARM.active) then return end
+		BHUB_ApplyFarmConfig()
+		local ok, err = BHUB_CreateElevatorWithMods(F.floor or "Hotel", F.mods or {})
+		Functions.Notify({ Title = "BHUB FARM", Body = ok and ("Elevator created: " .. tostring(F.floor) .. " (+150% mods)") or ("Elevator failed: " .. tostring(err)), Time = 6 })
+	else
+		task.wait(2)
+		BHUB_ApplyFarmConfig()
+		Functions.Notify({ Title = "BHUB FARM", Body = "AUTO FARM ACTIVE - playing the run by itself", Time = 6 })
+		task.spawn(function()
+			while getgenv().BHUB_FARM and getgenv().BHUB_FARM.active do
+				task.wait(2)
+				local alive = nil
+				pcall(function() alive = LocalPlayer:GetAttribute("Alive") end)
+				if alive == false then
+					task.wait(6)
+					pcall(function() if RemotesFolder then RemotesFolder.Lobby:FireServer() end end)
+					break
+				end
+			end
+		end)
+	end
+end)
+
+-- ---------- фарм UI ----------
+
+local farmGui = nil
+local farmFloor = "Hotel"
+
+local function BHUB_DestroyFarmGui()
+	if farmGui then
+		pcall(function() farmGui:Destroy() end)
+		farmGui = nil
+	end
+end
+
+local function BHUB_OpenFarmUI()
+	BHUB_DestroyFarmGui()
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "BHUB_AUTOFARM"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 1000
+	gui.IgnoreGuiInset = true
+	pcall(function() gui.Parent = (type(gethui) == "function" and gethui()) or game:GetService("CoreGui") end)
+	if not gui.Parent then pcall(function() gui.Parent = LocalPlayer:FindFirstChildOfClass("PlayerGui") end) end
+	farmGui = gui
+
+	local frame = Instance.new("Frame")
+	frame.Name = "Main"
+	frame.Size = UDim2.new(0, 440, 0, 560)
+	frame.Position = UDim2.new(0.5, -220, 0.5, -280)
+	frame.BackgroundColor3 = Color3.fromRGB(14, 14, 20)
+	frame.BorderSizePixel = 0
+	frame.Active = true
+	frame.Parent = gui
+	local fc = Instance.new("UICorner") fc.CornerRadius = UDim.new(0, 12) fc.Parent = frame
+	local fs = Instance.new("UIStroke") fs.Color = Color3.fromRGB(255, 215, 0) fs.Thickness = 1.5 fs.Transparency = 0.3 fs.Parent = frame
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(1, -50, 0, 40)
+	title.Position = UDim2.new(0, 12, 0, 0)
+	title.BackgroundTransparency = 1
+	title.Text = "BHUB AUTO FARM START UI"
+	title.TextColor3 = Color3.fromRGB(255, 215, 0)
+	title.Font = Enum.Font.GothamBold
+	title.TextSize = 17
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.Parent = frame
+
+	local closeBtn = Instance.new("TextButton")
+	closeBtn.Size = UDim2.new(0, 30, 0, 30)
+	closeBtn.Position = UDim2.new(1, -38, 0, 5)
+	closeBtn.BackgroundColor3 = Color3.fromRGB(180, 30, 30)
+	closeBtn.Text = "X"
+	closeBtn.TextColor3 = Color3.new(1, 1, 1)
+	closeBtn.Font = Enum.Font.GothamBold
+	closeBtn.TextSize = 14
+	closeBtn.BorderSizePixel = 0
+	closeBtn.Parent = frame
+	local cc = Instance.new("UICorner") cc.CornerRadius = UDim.new(0, 6) cc.Parent = closeBtn
+	closeBtn.MouseButton1Click:Connect(function()
+		BHUB_DestroyFarmGui()
+		pcall(function() if Library.SetUiVisible then Library.SetUiVisible(true) end end)
+	end)
+
+	-- перетаскивание за заголовок
+	do
+		local dragging, dragStart, startPos = false, nil, nil
+		title.InputBegan:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
+				dragging = true dragStart = input.Position startPos = frame.Position
+			end
+		end)
+		Services.UserInputService.InputChanged:Connect(function(input)
+			if dragging and (input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseMovement) then
+				if dragStart and startPos then
+					local d = input.Position - dragStart
+					frame.Position = UDim2.new(0, startPos.X.Offset + d.X, 0, startPos.Y.Offset + d.Y)
+				end
+			end
+		end)
+		Services.UserInputService.InputEnded:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then dragging = false end
+		end)
+	end
+
+	local floorLbl = Instance.new("TextLabel")
+	floorLbl.Size = UDim2.new(1, -24, 0, 22)
+	floorLbl.Position = UDim2.new(0, 12, 0, 46)
+	floorLbl.BackgroundTransparency = 1
+	floorLbl.Text = "SELECT FLOOR:"
+	floorLbl.TextColor3 = Color3.fromRGB(220, 220, 235)
+	floorLbl.Font = Enum.Font.GothamBold
+	floorLbl.TextSize = 13
+	floorLbl.TextXAlignment = Enum.TextXAlignment.Left
+	floorLbl.Parent = frame
+
+	local rebuildModsFn = nil
+	local floorBtns = {}
+	for i, fl in ipairs(FARM_FLOORS) do
+		local b = Instance.new("TextButton")
+		b.Size = UDim2.new(0.5, -18, 0, 44)
+		b.Position = UDim2.new(i == 1 and 0 or 0.5, i == 1 and 12 or 6, 0, 72)
+		b.Text = fl:upper()
+		b.Font = Enum.Font.GothamBold
+		b.TextSize = 16
+		b.TextColor3 = Color3.new(1, 1, 1)
+		b.BorderSizePixel = 0
+		b.Parent = frame
+		local bc = Instance.new("UICorner") bc.CornerRadius = UDim.new(0, 8) bc.Parent = b
+		floorBtns[fl] = b
+		b.MouseButton1Click:Connect(function()
+			farmFloor = fl
+			for n, bb in pairs(floorBtns) do
+				bb.BackgroundColor3 = (n == fl) and Color3.fromRGB(200, 160, 20) or Color3.fromRGB(45, 45, 60)
+			end
+			if rebuildModsFn then rebuildModsFn() end
+		end)
+	end
+	floorBtns.Hotel.BackgroundColor3 = Color3.fromRGB(200, 160, 20)
+	floorBtns.Mines.BackgroundColor3 = Color3.fromRGB(45, 45, 60)
+
+	local modsLbl = Instance.new("TextLabel")
+	modsLbl.Size = UDim2.new(1, -24, 0, 20)
+	modsLbl.Position = UDim2.new(0, 12, 0, 124)
+	modsLbl.BackgroundTransparency = 1
+	modsLbl.Text = "MODIFIERS (+150% KNOBS):"
+	modsLbl.TextColor3 = Color3.fromRGB(220, 220, 235)
+	modsLbl.Font = Enum.Font.GothamBold
+	modsLbl.TextSize = 12
+	modsLbl.TextXAlignment = Enum.TextXAlignment.Left
+	modsLbl.Parent = frame
+
+	local modsScroll = Instance.new("ScrollingFrame")
+	modsScroll.Size = UDim2.new(1, -24, 1, -236)
+	modsScroll.Position = UDim2.new(0, 12, 0, 148)
+	modsScroll.BackgroundColor3 = Color3.fromRGB(22, 22, 32)
+	modsScroll.BackgroundTransparency = 0.2
+	modsScroll.BorderSizePixel = 0
+	modsScroll.ScrollBarThickness = 5
+	modsScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+	modsScroll.Parent = frame
+	local msc = Instance.new("UICorner") msc.CornerRadius = UDim.new(0, 8) msc.Parent = modsScroll
+
+	local function rebuildModsImpl()
+		for _, ch in ipairs(modsScroll:GetChildren()) do
+			if ch:IsA("TextButton") then ch:Destroy() end
+		end
+		local y = 4
+		for _, m in ipairs(FARM_MODS[farmFloor]) do
+			local disp, key = m[1], m[2]
+			local row = Instance.new("TextButton")
+			row.Size = UDim2.new(1, -12, 0, 28)
+			row.Position = UDim2.new(0, 6, 0, y)
+			row.BackgroundColor3 = Color3.fromRGB(35, 35, 50)
+			row.BorderSizePixel = 0
+			row.Font = Enum.Font.GothamBold
+			row.TextSize = 12
+			row.TextXAlignment = Enum.TextXAlignment.Left
+			row.Parent = modsScroll
+			local rc = Instance.new("UICorner") rc.CornerRadius = UDim.new(0, 6) rc.Parent = row
+			local function paint()
+				local on = FarmSel[farmFloor][key] == true
+				row.Text = (on and "  [X]  " or "  [  ]  ") .. disp
+				row.TextColor3 = on and Color3.fromRGB(120, 255, 140) or Color3.fromRGB(160, 160, 175)
+			end
+			paint()
+			row.MouseButton1Click:Connect(function()
+				FarmSel[farmFloor][key] = not FarmSel[farmFloor][key]
+				paint()
+			end)
+			y = y + 32
+		end
+		modsScroll.CanvasSize = UDim2.new(0, 0, 0, y + 4)
+	end
+	rebuildModsFn = rebuildModsImpl
+	rebuildModsImpl()
+
+	local startBtn = Instance.new("TextButton")
+	startBtn.Size = UDim2.new(1, -24, 0, 52)
+	startBtn.Position = UDim2.new(0, 12, 1, -76)
+	startBtn.BackgroundColor3 = Color3.fromRGB(200, 160, 20)
+	startBtn.Text = "START AUTO FARM"
+	startBtn.TextColor3 = Color3.fromRGB(20, 14, 0)
+	startBtn.Font = Enum.Font.GothamBold
+	startBtn.TextSize = 18
+	startBtn.BorderSizePixel = 0
+	startBtn.Parent = frame
+	local sc2 = Instance.new("UICorner") sc2.CornerRadius = UDim.new(0, 10) sc2.Parent = startBtn
+	startBtn.MouseButton1Click:Connect(function()
+		local mods = {}
+		for _, m in ipairs(FARM_MODS[farmFloor]) do
+			if FarmSel[farmFloor][m[2]] then table.insert(mods, m[2]) end
+		end
+		BHUB_ArmFarm(farmFloor, mods)
+		BHUB_ApplyFarmConfig()
+		local ok, err = BHUB_CreateElevatorWithMods(farmFloor, mods)
+		Functions.Notify({
+			Title = "BHUB FARM",
+			Body = ok and ("Elevator: " .. farmFloor .. " | mods: " .. #mods .. " | farm ARMED") or ("Failed: " .. tostring(err)),
+			Time = 8,
+		})
+		if ok then
+			BHUB_DestroyFarmGui()
+		end
+	end)
+end
+
+-- ---------- вкладка Auto Farm ----------
+
+Tabs.AutoFarm = Window:AddTab("Auto Farm", "earth")
+do
+	local farmGb = Tabs.AutoFarm:AddLeftGroupbox("BHUB UNIVERSAL DOORS AUTO KNOB FARM")
+	farmGb:AddLabel("A premium auto-farm method in doors that TAKES time, but farms knobs!", true)
+	farmGb:AddDivider()
+	farmGb:AddLabel("The bot does NOT die: full bypass set + auto completion. It loots gold, hides in closets, solves puzzles and finishes the run by itself, then requeues.", true)
+	farmGb:AddDivider()
+	farmGb:AddButton({
+		Text = "Start auto farm",
+		Func = function()
+			if not BHUB_IsLobby then
+				Functions.Notify({ Title = "BHUB FARM", Body = "Open this in the LOBBY only!" })
+				return
+			end
+			pcall(function() if Library.SetUiVisible then Library.SetUiVisible(false) end end)
+			BHUB_OpenFarmUI()
+		end,
+	})
+	farmGb:AddButton({
+		Text = "Stop auto farm",
+		Risky = true,
+		DoubleClick = true,
+		Func = function()
+			BHUB_StopFarm()
+		end,
+	})
+
+	local farmInfo = Tabs.AutoFarm:AddRightGroupbox("How it works")
+	farmInfo:AddLabel("1. Press Start (lobby) - BHUB minimizes, farm UI opens.", true)
+	farmInfo:AddLabel("2. Pick HOTEL or MINES and modifiers (+150% knobs).", true)
+	farmInfo:AddLabel("3. START AUTO FARM creates the elevator with mods.", true)
+	farmInfo:AddLabel("4. In game the bot loots gold, hides from entities and finishes the floor. On death/win it returns and requeues automatically.", true)
+	farmInfo:AddLabel("Stop: Auto Farm tab -> Stop auto farm.", true)
+end
+
+getgenv().BHUB_FARM_DEBUG = {
+	create = BHUB_CreateElevatorWithMods,
+	applyCfg = function() return BHUB_ApplyConfigTable(BHUB_ParseBestConfig()) end,
+	applyFarm = BHUB_ApplyFarmConfig,
+	openUI = BHUB_OpenFarmUI,
+	destroyUI = BHUB_DestroyFarmGui,
+	mods = FARM_MODS,
+	isLobby = BHUB_IsLobby,
+}
 
 
 Abysall.Interface.ApplySettingsTab(Window)
